@@ -15,7 +15,7 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;overflow-x:hidden;line-height:1.7}
 a{color:inherit;text-decoration:none}
-#bg{position:fixed;inset:0;z-index:0;width:100%;height:100%}
+#bg{position:fixed;inset:0;z-index:3;pointer-events:none;width:100%;height:100%}
 main,header,footer{position:relative;z-index:2}
 nav{position:fixed;top:var(--rb,0px);inset-inline:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;backdrop-filter:blur(14px);background:linear-gradient(#070b16cc,#070b1600);transition:.3s}
 nav.s{background:#070b16d9;border-bottom:1px solid var(--line)}
@@ -124,7 +124,12 @@ body{background:var(--bg)}
 .cinfo div{padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:#ffffff06;font-size:15px;color:var(--mute)}
 .cinfo b{display:block;color:var(--ink);margin-bottom:2px}
 .cinfo a,.cinfo span{direction:ltr;unicode-bidi:plaintext;color:var(--gold2)}
-@media(max-width:900px){.hero{flex-direction:column;align-items:stretch;padding-top:110px}.hero .vis{flex:none;width:min(78vw,360px);margin:20px auto 0}.two,.own{grid-template-columns:1fr}.shots{grid-template-columns:1fr 1fr}.shots .shot:last-child{grid-column:span 2}.shots .shot:last-child img{aspect-ratio:16/10}}
+@media(max-width:900px){.hero{flex-direction:column;align-items:stretch;padding-top:185px}.hero .vis{flex:none;width:min(78vw,360px);margin:20px auto 0}.two,.own{grid-template-columns:1fr}.shots{grid-template-columns:1fr 1fr}.shots .shot:last-child{grid-column:span 2}.shots .shot:last-child img{aspect-ratio:16/10}}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+#herobg{position:absolute;inset:-4% -3%;z-index:-2;background:#0a1226 center 40%/cover no-repeat;filter:saturate(.95) contrast(1.03);will-change:transform}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,#0a1226e6 0%,#0a1226b0 38%,#0a122640 72%,#0a122618 100%),linear-gradient(180deg,#0a122688 0%,#0a122600 25%,#0a122600 62%,#0a1226 100%)}
+@media(max-width:900px){#herobg{background-position:36% 40%}.hero::before{background:linear-gradient(180deg,#0a1226cc 0%,#0a122699 45%,#0a122677 70%,#0a1226 100%)}}
+.credit{display:block;margin-top:6px;font-size:12px;opacity:.75}.credit a{color:var(--gold2);text-decoration:underline}
 </style>
 </head>
 <body>
@@ -144,6 +149,7 @@ body{background:var(--bg)}
 </nav>
 
 <header class="hero" id="top">
+  <div id="herobg" role="img" aria-label="أبراج المنطقة المركزية للأعمال في العاصمة الإدارية الجديدة"></div>
   <div class="in">
     <span class="tag">العاصمة الإدارية الجديدة · Golden Tower</span>
     <h1>نسوّقلك عقارك،<br><em>ونجهّزه</em> لحد المفتاح</h1>
@@ -315,9 +321,9 @@ body{background:var(--bg)}
   </div>
 </section>
 </main>
-<footer>جميع الحقوق محفوظة <span dir="ltr">© SOBH - X</span> · Golden Tower، العاصمة الإدارية الجديدة</footer>
+<footer>جميع الحقوق محفوظة <span dir="ltr">© SOBH - X</span> · Golden Tower، العاصمة الإدارية الجديدة<span class="credit">صورة الخلفية: <a href="https://commons.wikimedia.org/wiki/File:Central_business_district_3,_New_Administrative_Capital.jpg" target="_blank" rel="noopener">Abdelrhman 1990</a> · CC BY-SA 4.0 · Wikimedia Commons</span></footer>
 
-<script defer src="js/tower.js"></script><script defer src="js/presenter.js"></script><script defer src="js/offer-r5.js"></script><script defer src="js/offer-interior.js"></script><script defer src="js/offer-maqsad.js"></script><script defer src="js/offer-plot.js"></script><script defer src="js/team1.js"></script><script defer src="js/team2.js"></script><script defer src="js/team3.js"></script><script defer src="js/team4.js"></script><script defer src="js/owner.js"></script>
+<script defer src="js/cbd.js"></script><script defer src="js/tower.js"></script><script defer src="js/presenter.js"></script><script defer src="js/offer-r5.js"></script><script defer src="js/offer-interior.js"></script><script defer src="js/offer-maqsad.js"></script><script defer src="js/offer-plot.js"></script><script defer src="js/team1.js"></script><script defer src="js/team2.js"></script><script defer src="js/team3.js"></script><script defer src="js/team4.js"></script><script defer src="js/owner.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -353,8 +359,8 @@ const emblem=new THREE.Mesh(
 );
 emblem.geometry.center();
 const emblemWrap=new THREE.Group();emblemWrap.add(emblem);
-emblemWrap.position.set(mobile?3.2:-1.2,mobile?6.2:5.2,mobile?-4:-3);
-emblemWrap.scale.setScalar(mobile?.72:.8);
+emblemWrap.position.set(mobile?0:-1.2,mobile?5.9:5.2,mobile?-2:-3);
+emblemWrap.scale.setScalar(mobile?.22:.8);
 scene.add(emblemWrap);
 
 /* skyline */
@@ -382,8 +388,8 @@ for(let i=0;i<(mobile?40:80);i++){
   g.userData.h=h;
   city.add(g);towers.push(g);
 }
-city.position.set(0,-2,-8);
-const floor=new THREE.GridHelper(120,80,0x2c6bff,0x16264d);floor.position.y=-7;floor.material.transparent=true;floor.material.opacity=.35;scene.add(floor);
+city.position.set(0,-2,-8);city.visible=false;
+const floor=new THREE.GridHelper(120,80,0x2c6bff,0x16264d);floor.position.y=-7;floor.visible=false;floor.material.transparent=true;floor.material.opacity=.35;scene.add(floor);
 
 /* gold dust */
 const N=mobile?250:600,pg=new THREE.BufferGeometry(),pp=new Float32Array(N*3);
@@ -426,14 +432,14 @@ function frame(){
   const t=reduce?0:clock.getElapsedTime();
   emblem.rotation.y=Math.sin(t*.6)*.55+mx*.3;
   emblem.rotation.x=my*.15;
-  emblemWrap.position.y=(mobile?6.2:5.2)+Math.sin(t*1.2)*.25-scrollP*10;
+  emblemWrap.position.y=(mobile?5.9:5.2)+Math.sin(t*1.2)*.25-scrollP*10;
   city.position.z=-8+scrollP*13;
   city.position.y=-2-scrollP*4;
   cam.position.x=mx*1.6;cam.position.y=3+(-my)*.8+scrollP*2;
   cam.lookAt(0,1+scrollP*3,0);
   rim.position.x=-8+Math.sin(t*.5)*6;
   dust.rotation.y=t*.02;dust.position.y=Math.sin(t*.3)*.5;
-  cv.style.opacity=Math.max(.35,1-scrollP*2.4);renderer.render(scene,cam);
+  const hb=document.getElementById('herobg');if(hb)hb.style.transform=`translate3d(${-mx*18}px,${-my*10+scrollY*.18}px,0) scale(${1.04+Math.min(scrollY/2400,.1)})`;cv.style.opacity=Math.max(0,1-scrollY/(innerHeight*.9));renderer.render(scene,cam);
   tg.rotation.y=t*.35+.4;
   tr.render(ts,tcam);
   requestAnimationFrame(frame);
@@ -441,7 +447,7 @@ function frame(){
 frame();
 
 /* ---------- images ---------- */
-function setImgs(){document.querySelectorAll('[data-i]').forEach(e=>{const v=(window.IMG||{})[e.dataset.i];if(v)e.src=v})}
+function setImgs(){const hb=document.getElementById('herobg');if(hb&&window.IMG&&IMG.cbd)hb.style.backgroundImage='url('+IMG.cbd+')';document.querySelectorAll('[data-i]').forEach(e=>{const v=(window.IMG||{})[e.dataset.i];if(v)e.src=v})}
 setImgs();addEventListener('load',setImgs);
 /* ---------- UI: reveal, tilt, counters ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');if(e.target.querySelector('[data-n]'))count(e.target.querySelector('[data-n]'));io.unobserve(e.target)}}),{threshold:.15});
