@@ -77,6 +77,54 @@ footer{padding:36px 5vw;text-align:center;color:var(--mute);font-size:14px;borde
 .rv.on{opacity:1;transform:none}
 @media(max-width:820px){.links{display:none}.loc{grid-template-columns:1fr}.hero{padding-top:110px}section{padding:80px 6vw}.tower{height:300px}.scroll{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+:root{--bg:#0a1226;--bg2:#0e1a36}
+body{background:var(--bg)}
+.sec{background:linear-gradient(180deg,#0a122600,#0a1226f0 14%,#0a1226f0 86%,#0a122600)}
+.hero{gap:5vw;justify-content:space-between}
+.hero .in{flex:1 1 52%}
+.hero .vis{flex:0 0 min(38vw,430px);perspective:1400px}
+.frame{position:relative;border-radius:26px;padding:10px;background:linear-gradient(145deg,#f3dca3,#9a742f 60%,#d9b46a);box-shadow:0 40px 90px -30px #000,0 0 80px -20px #d9b46a66;transform-style:preserve-3d;transition:transform .3s ease;animation:flt 7s ease-in-out infinite}
+@keyframes flt{50%{translate:0 -14px}}
+.frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:#0e1a36}
+.frame .badge{position:absolute;inset-inline:22px;bottom:22px;padding:12px 16px;border-radius:14px;background:#070b16cc;backdrop-filter:blur(8px);font-size:14px;color:var(--gold2);transform:translateZ(60px);border:1px solid #d9b46a55}
+.photo{display:block;width:100%;object-fit:cover;background:#0e1a36}
+.lst{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;perspective:1400px}
+.lcard{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.lcard .ph{position:relative;overflow:hidden}
+.lcard .ph img{aspect-ratio:1/1.02;transition:transform .8s ease}
+.lcard:hover .ph img{transform:scale(1.06)}
+.lcard .tg{position:absolute;top:14px;inset-inline-start:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;font-weight:800;font-size:13px;padding:5px 14px;border-radius:999px;transform:translateZ(40px)}
+.lcard .bd{padding:22px 22px 24px;transform:none}
+.lcard h3{font-size:21px;transform:none;margin-bottom:4px}
+.lcard .sub{color:var(--mute);font-size:14px;margin-bottom:14px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.chip{background:#ffffff0a;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.chip small{display:block;color:var(--mute);font-size:12px}
+.chip b{font-size:16px;color:var(--gold2);direction:ltr;unicode-bidi:plaintext}
+.lcard .btn{width:100%;justify-content:center;padding:11px;font-size:15px}
+.note{margin-top:26px;color:var(--mute);font-size:14px;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.big{border-radius:26px;overflow:hidden;border:1px solid #d9b46a44;box-shadow:0 30px 80px -30px #000}
+.big img{aspect-ratio:1/1.02}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px;perspective:1200px}
+.shot{border-radius:20px;overflow:hidden;border:1px solid var(--line);position:relative;transform-style:preserve-3d;transition:transform .25s}
+.shot img{aspect-ratio:3/4}
+.shot span{position:absolute;inset-inline:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,#070b16ee);font-size:14px;color:#eef2fa}
+.own{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.own .big img{aspect-ratio:1/1}
+.own blockquote{border-inline-start:3px solid var(--gold);padding-inline-start:18px;margin:22px 0;color:#cdd6ea;font-size:18px}
+.soc{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.tagline{font-family:'Space Grotesk';letter-spacing:.14em;color:var(--gold);font-size:12px;direction:ltr;margin-top:18px;text-align:center}
+.faq{max-width:820px;margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:12px;background:#ffffff06}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px}
+.faq p{color:var(--mute);margin-top:10px}
+.cinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:34px;text-align:right}
+.cinfo div{padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:#ffffff06;font-size:15px;color:var(--mute)}
+.cinfo b{display:block;color:var(--ink);margin-bottom:2px}
+.cinfo a,.cinfo span{direction:ltr;unicode-bidi:plaintext;color:var(--gold2)}
+@media(max-width:900px){.hero{flex-direction:column;align-items:stretch;padding-top:110px}.hero .vis{flex:none;width:min(78vw,360px);margin:20px auto 0}.two,.own{grid-template-columns:1fr}.shots{grid-template-columns:1fr 1fr}.shots .shot:last-child{grid-column:span 2}.shots .shot:last-child img{aspect-ratio:16/10}}
 </style>
 </head>
 <body>
@@ -87,19 +135,22 @@ footer{padding:36px 5vw;text-align:center;color:var(--mute);font-size:14px;borde
     <svg viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dca3"/><stop offset="1" stop-color="#b88a3a"/></linearGradient></defs><path d="M14 10l36 44M50 10L14 54" stroke="url(#lg)" stroke-width="8" stroke-linecap="round"/></svg>
     SOBH<span style="color:var(--gold)">-X</span>
   </a>
-  <div class="links"><a href="#services">خدماتنا</a><a href="#why">أرقامنا</a><a href="#process">طريقة الشغل</a><a href="#location">موقعنا</a><a href="#contact">تواصل معنا</a></div>
-  <a href="tel:+201226665609" class="btn g" style="padding:9px 20px;font-size:15px">اتصل الآن</a>
+  <div class="links"><a href="#services">خدماتنا</a><a href="#offers">عروضنا</a><a href="#finishing">التشطيبات</a><a href="#owner">المؤسس</a><a href="#faq">أسئلة شائعة</a><a href="#contact">تواصل معنا</a></div>
+  <a href="tel:+201212600028" class="btn g" style="padding:9px 20px;font-size:15px">اتصل الآن</a>
 </nav>
 
 <header class="hero" id="top">
   <div class="in">
     <span class="tag">العاصمة الإدارية الجديدة · Golden Tower</span>
     <h1>نسوّقلك عقارك،<br><em>ونجهّزه</em> لحد المفتاح</h1>
-    <p>SOBH - X فريق تسويق عقاري وأعمال تشطيبات عامة. من الإعلان لحد التسليم، كل حاجة في مكان واحد وبشكل احترافي.</p>
+    <p>SOBH - X فريق تسويق عقاري وتشطيبات فاخرة في العاصمة الإدارية. وحدات وفيلات بخطط سداد مرنة، ومعاينة وتنفيذ بإشراف فريق ميداني.</p>
     <div class="cta">
-      <a class="btn p" href="https://wa.me/201226665609" target="_blank" rel="noopener">كلمنا على واتساب</a>
-      <a class="btn g" href="#services">شوف خدماتنا</a>
+      <a class="btn p" href="https://wa.me/201212600028" target="_blank" rel="noopener">كلمنا على واتساب</a>
+      <a class="btn g" href="#offers">شوف العروض</a>
     </div>
+  </div>
+  <div class="vis">
+    <div class="frame tilt3"><img data-i="tower" alt="برج Golden Tower في العاصمة الإدارية، مقر SOBH - X"><div class="badge">مقرنا: Golden Tower، العاصمة الإدارية الجديدة</div></div>
   </div>
   <div class="scroll"><i></i>اسحب لتحت</div>
 </header>
@@ -107,34 +158,92 @@ footer{padding:36px 5vw;text-align:center;color:var(--mute);font-size:14px;borde
 <main>
 <section class="sec" id="services">
   <div class="kick rv">خدماتنا</div>
-  <h2 class="rv">كل خدمات العقار<br>تحت سقف واحد</h2>
-  <p class="lead rv">من تسويق العقار لحد تشطيبه وتسليمه جاهز، بنغطي الرحلة كلها عشان تركّز انت في قرارك.</p>
+  <h2 class="rv">من الإعلان لحد المفتاح،<br>كل خطوة عندنا</h2>
+  <p class="lead rv">خدمات SOBH - X متخصصة في السوق العقاري بالعاصمة الإدارية: بيع وتسويق، خطط سداد، وتشطيب وتسليم.</p>
   <div class="grid">
     <article class="card rv tilt">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div>
-      <h3>التسويق العقاري</h3>
-      <p>بنعرض عقارك لأكبر عدد من المشترين الجادين وبنتابع معاهم لحد إتمام الصفقة.</p>
-      <ul><li>إعلانات وفيديوهات احترافية</li><li>حملات على السوشيال ميديا</li><li>متابعة العملاء المهتمين</li></ul>
+      <h3>تسويق وبيع الوحدات</h3>
+      <p>شقق وفيلات وفرص تخصيص داخل كمبوندات العاصمة الإدارية، مع عرض واضح للأسعار وشروط الدفع.</p>
+      <ul><li>شقق وفيلات استلام فوري وتحت الإنشاء</li><li>فرص تخصيص وتنازل بمصاريف معلنة</li><li>إعلانات وفيديوهات احترافية لكل وحدة</li></ul>
+    </article>
+    <article class="card rv tilt">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div>
+      <h3>خطط السداد</h3>
+      <p>بنرتب معاك الخطة المناسبة: مقدم، دفعة استلام، ووديعة صيانة، كاش أو تقسيط.</p>
+      <ul><li>مقدم يبدأ من 5% في بعض العروض</li><li>تقسيط لحد 15 سنة في عروض مختارة</li><li>الباقي كاش أو تقسيط لحد 7 سنين في عروض أخرى</li></ul>
     </article>
     <article class="card rv tilt">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-9 9H5v-6zM12 6l6 6"/></svg></div>
-      <h3>أعمال التشطيبات</h3>
-      <p>تشطيب كامل للوحدات السكنية والإدارية بإشراف مباشر وتنفيذ دقيق.</p>
-      <ul><li>تشطيب كامل أو جزئي</li><li>إشراف هندسي على التنفيذ</li><li>التزام بالمواعيد</li></ul>
+      <h3>تشطيب فاخر</h3>
+      <p>تصميمات عصرية فاخرة بجودة في التنفيذ ودقة في المواعيد، من التصميم لحد التسليم.</p>
+      <ul><li>تشطيب كامل للوحدات</li><li>فريق ميداني للمتابعة</li><li>التزام بالمواعيد</li></ul>
     </article>
     <article class="card rv tilt">
-      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-      <h3>مرافقة لحد التسليم</h3>
-      <p>بنمشي معاك خطوة بخطوة من أول معاينة لحد ما تستلم وحدتك جاهزة.</p>
-      <ul><li>معاينات ميدانية</li><li>تنسيق بين الأطراف</li><li>تسليم منظم</li></ul>
+      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11l2 2 4-4"/></svg></div>
+      <h3>معاينة وفحص قبل الاستلام</h3>
+      <p>فريقنا الميداني بيعاين الوحدة ويفحص التشطيب والتفاصيل قبل التسليم.</p>
+      <ul><li>معاينة ميدانية للوحدة</li><li>فحص التشطيب والقياسات</li><li>متابعة التعديلات</li></ul>
     </article>
+  </div>
+</section>
+
+<section id="offers">
+  <div class="kick rv">عروضنا</div>
+  <h2 class="rv">وحدات حقيقية في العاصمة الإدارية</h2>
+  <p class="lead rv">دي عروض من إعلانات SOBH - X المنشورة. الأسعار وشروط الدفع زي ما هي في الإعلان وقت نشره، وبتتغير حسب التوفر.</p>
+  <div class="lst">
+    <article class="card lcard rv tilt">
+      <div class="ph"><img class="photo" data-i="offer-plot" alt="شقة 136 متر في R5 العاصمة الإدارية"><span class="tg">فرصة لقطة</span></div>
+      <div class="bd"><h3>شقة 136 م في R5</h3><div class="sub">العاصمة الإدارية · فرصة استثمار وسكن مثالية</div>
+        <div class="chips"><div class="chip"><small>المقدم</small><b>610,000</b></div><div class="chip"><small>دفعة الاستلام (10%)</small><b>284,000</b></div><div class="chip"><small>وديعة الصيانة (5%)</small><b>142,000</b></div><div class="chip"><small>الباقي</small><b>كاش / 7 سنين</b></div></div>
+        <a class="btn p" href="https://wa.me/201212600028?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%B4%D9%82%D8%A9%20136%20%D9%85%D8%AA%D8%B1%20%D9%81%D9%8A%20R5" target="_blank" rel="noopener">اسأل عن العرض</a></div>
+    </article>
+    <article class="card lcard rv tilt">
+      <div class="ph"><img class="photo" data-i="offer-interior" alt="فيلا 3 أدوار في المقصد"><span class="tg">استلام فوري</span></div>
+      <div class="bd"><h3>فيلا 3 أدوار في المقصد</h3><div class="sub">Al Maqsad · استثمار مميز وموقع استثنائي</div>
+        <div class="chips"><div class="chip"><small>سعر الفيلا</small><b>28,000,000</b></div><div class="chip"><small>المقدم</small><b>13,300,000</b></div><div class="chip"><small>السداد</small><b>قسط مريح</b></div><div class="chip"><small>الاستلام</small><b>فوري</b></div></div>
+        <a class="btn p" href="https://wa.me/201212600028?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%81%D9%8A%D9%84%D8%A7%20%D8%A7%D9%84%D9%85%D9%82%D8%B5%D8%AF" target="_blank" rel="noopener">اسأل عن العرض</a></div>
+    </article>
+    <article class="card lcard rv tilt">
+      <div class="ph"><img class="photo" data-i="offer-maqsad" alt="فرصة تخصيص 231 متر"><span class="tg">فرصة تخصيص</span></div>
+      <div class="bd"><h3>فرصة تخصيص 231 م</h3><div class="sub">فرصة استثمار وسكن مثالية · سعر الوحدة كويس جدا</div>
+        <div class="chips"><div class="chip"><small>المقدم</small><b>1,555,000</b></div><div class="chip"><small>مصاريف التنازل</small><b>36,500</b></div><div class="chip"><small>وديعة الصيانة</small><b>578,000</b></div><div class="chip"><small>دفعة الاستلام</small><b>723,000</b></div></div>
+        <a class="btn p" href="https://wa.me/201212600028?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%81%D8%B1%D8%B5%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D9%8A%D8%B5%20231%20%D9%85%D8%AA%D8%B1" target="_blank" rel="noopener">اسأل عن العرض</a></div>
+    </article>
+    <article class="card lcard rv tilt">
+      <div class="ph"><img class="photo" data-i="presenter" alt="وحدة 91 متر في R5 HDP"><span class="tg">تقسيط حتى 15 سنة</span></div>
+      <div class="bd"><h3>وحدة 91 م في R5 (HDP)</h3><div class="sub">بالقرب من GIU وAUC والنهر الأخضر · تنفيذ مميز وتشطيب فاخر</div>
+        <div class="chips"><div class="chip"><small>المقدم يبدأ من</small><b>5%</b></div><div class="chip"><small>الكاش يبدأ من</small><b>3,062,000</b></div><div class="chip"><small>التقسيط</small><b>حتى 15 سنة</b></div><div class="chip"><small>المساحة</small><b>91 م</b></div></div>
+        <a class="btn p" href="https://wa.me/201212600028?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%AD%D8%AF%D8%A9%2091%20%D9%85%D8%AA%D8%B1%20%D9%81%D9%8A%20R5" target="_blank" rel="noopener">اسأل عن العرض</a></div>
+    </article>
+  </div>
+  <p class="note rv">الأسعار وشروط الدفع من إعلانات الشركة وقت نشرها. اتواصل معنا للتأكد من آخر التفاصيل والتوفر.</p>
+</section>
+
+<section class="sec" id="finishing">
+  <div class="two">
+    <div>
+      <div class="kick rv">التشطيبات</div>
+      <h2 class="rv">لأن التفاصيل<br>هي اللي بتصنع الفرق</h2>
+      <p class="lead rv" style="margin-bottom:22px">تصميمات عصرية فاخرة، جودة في التنفيذ، ودقة في المواعيد. فريق ميداني بيتابع التنفيذ على الموقع.</p>
+      <ul class="card" style="list-style:none;padding:22px 26px;transform:none" >
+        <li style="font-size:17px;padding:8px 0">تصميمات عصرية فاخرة</li><li style="font-size:17px;padding:8px 0">جودة في التنفيذ</li><li style="font-size:17px;padding:8px 0">دقة في المواعيد</li><li style="font-size:17px;padding:8px 0">معاينة وفحص قبل التسليم</li>
+      </ul>
+    </div>
+    <div class="big rv tilt3"><img class="photo" data-i="offer-r5" alt="غرفة نوم بتشطيب عصري فاخر من SOBH - X"></div>
+  </div>
+  <div class="shots">
+    <figure class="shot rv tilt3"><img class="photo" data-i="team1" alt="مهندس SOBH - X داخل وحدة"><span>معاينة الوحدة</span></figure>
+    <figure class="shot rv tilt3"><img class="photo" data-i="team2" alt="أعمال تعديل داخل وحدة"><span>متابعة أعمال التعديل</span></figure>
+    <figure class="shot rv tilt3"><img class="photo" data-i="team3" alt="فحص التشطيب داخل وحدة"><span>فحص التشطيب والقياسات</span></figure>
   </div>
 </section>
 
 <section id="why">
   <div class="kick rv">حضورنا</div>
-  <h2 class="rv">ناس بتتابعنا وبتثق فينا</h2>
-  <p class="lead rv">محتوانا الميداني من قلب مواقع العمل في العاصمة الإدارية بيوصل لآلاف المتابعين كل يوم.</p>
+  <h2 class="rv">محتوى ميداني بيوصل لآلاف الناس</h2>
+  <p class="lead rv">بننزل الوحدات ونعرضها بمحتوى ميداني على فيسبوك وتيك توك.</p>
   <div class="stats">
     <div class="stat rv"><b data-n="9.3" data-s="K">0</b><span>متابع على فيسبوك</span></div>
     <div class="stat rv"><b data-n="8.5" data-s="K">0</b><span>متابع على تيك توك</span></div>
@@ -142,15 +251,19 @@ footer{padding:36px 5vw;text-align:center;color:var(--mute);font-size:14px;borde
   </div>
 </section>
 
-<section class="sec" id="process">
-  <div class="kick rv">طريقة الشغل</div>
-  <h2 class="rv">من أول مكالمة لحد التسليم</h2>
-  <p class="lead rv">خطوات واضحة من غير تعقيد.</p>
-  <div class="steps">
-    <div class="step rv"><h3>نسمعك</h3><p>بنفهم احتياجك وميزانيتك وهدفك من العقار.</p></div>
-    <div class="step rv"><h3>نخطط</h3><p>بنحدد الخطة المناسبة: تسويق، تشطيب، أو الاتنين.</p></div>
-    <div class="step rv"><h3>ننفذ</h3><p>فريق ميداني بيشتغل بإشراف ومتابعة مستمرة.</p></div>
-    <div class="step rv"><h3>نسلّم</h3><p>بنسلمك النتيجة جاهزة وبنفضل جنبك بعد التسليم.</p></div>
+<section class="sec" id="owner">
+  <div class="own">
+    <div class="big rv tilt3"><img class="photo" data-i="owner" alt="مؤسس SOBH - X في مكتب الشركة"></div>
+    <div>
+      <div class="kick rv">المؤسس</div>
+      <h2 class="rv">وراء SOBH - X</h2>
+      <p class="lead rv" style="margin-bottom:6px">صاحب SOBH - X، بيقدّم الوحدات المتاحة ومحتوى السوق العقاري في العاصمة الإدارية على تيك توك وفيسبوك باسم <span dir="ltr">sobh-x</span>.</p>
+      <blockquote class="rv">"لأن التفاصيل تصنع الفرق." شعار الشركة في كل إعلان.</blockquote>
+      <div class="soc rv">
+        <a class="btn g" href="https://www.tiktok.com/@sobh01" target="_blank" rel="noopener">تيك توك <span dir="ltr">@sobh01</span></a>
+        <a class="btn g" href="https://www.facebook.com/share/19VtKRLR4U/" target="_blank" rel="noopener">صفحة فيسبوك</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -166,22 +279,41 @@ footer{padding:36px 5vw;text-align:center;color:var(--mute);font-size:14px;borde
   </div>
 </section>
 
+<section class="sec" id="faq">
+  <div class="kick rv" style="text-align:center">أسئلة شائعة</div>
+  <h2 class="rv" style="text-align:center;margin-bottom:36px">قبل ما تتواصل معانا</h2>
+  <div class="faq rv">
+    <details><summary>الأسعار اللي في الموقع نهائية؟</summary><p>الأسعار وشروط الدفع مأخوذة من إعلاناتنا وقت نشرها، وبتتغير حسب التوفر. كلمنا عشان نأكدلك آخر تفاصيل العرض.</p></details>
+    <details><summary>ينفع أعاين الوحدة قبل ما أقرر؟</summary><p>كلمنا على واتساب أو اتصال وهنرتب معاك معاينة للوحدة قبل أي خطوة.</p></details>
+    <details><summary>بتعملوا تشطيب للوحدات؟</summary><p>أيوه. بنقدم تشطيب عصري فاخر بجودة في التنفيذ ودقة في المواعيد، بإشراف فريق ميداني.</p></details>
+    <details><summary>أتواصل معاكم إزاي؟</summary><p>واتساب أو اتصال على 01212600028 أو 01290087108 أو 01226665609.</p></details>
+  </div>
+</section>
+
 <section id="contact" class="contact">
   <div class="box rv">
     <div class="kick">جاهز تبدأ؟</div>
-    <h2>خلّينا نتكلم عن عقارك</h2>
+    <h2>خلّينا نتكلم عن وحدتك الجاية</h2>
     <p class="lead" style="margin:0 auto">كلمنا دلوقتي وهنرد عليك في أقرب وقت.</p>
     <div class="cta">
-      <a class="btn p" href="https://wa.me/201226665609" target="_blank" rel="noopener">واتساب</a>
-      <a class="btn g" href="tel:+201226665609">01226665609</a>
+      <a class="btn p" href="https://wa.me/201212600028" target="_blank" rel="noopener">واتساب</a>
       <a class="btn g" href="tel:+201212600028">01212600028</a>
+      <a class="btn g" href="tel:+201290087108">01290087108</a>
+      <a class="btn g" href="tel:+201226665609">01226665609</a>
     </div>
-    <div class="info"><span>a.elsayedsobh2020@gmail.com</span><a href="https://www.tiktok.com/@sobh01" target="_blank" rel="noopener">تيك توك: <span dir="ltr">@sobh01</span></a></div>
+    <div class="cinfo">
+      <div><b>العنوان</b>Golden Tower، العاصمة الإدارية الجديدة، القاهرة</div>
+      <div><b>البريد الإلكتروني</b><span>a.elsayedsobh2020@gmail.com</span></div>
+      <div><b>الخريطة</b><a href="https://maps.app.goo.gl/oSKNxzTTGsUfnhVh6?g_st=ic" target="_blank" rel="noopener">افتح على Google Maps</a></div>
+      <div><b>تيك توك</b><a href="https://www.tiktok.com/@sobh01" target="_blank" rel="noopener">@sobh01</a></div>
+    </div>
+    <div class="tagline">SOBH - X · THE NEW STANDARD OF LEGACY</div>
   </div>
 </section>
 </main>
 <footer>جميع الحقوق محفوظة <span dir="ltr">© SOBH - X</span> · Golden Tower، العاصمة الإدارية الجديدة</footer>
 
+<script defer src="js/tower.js"></script><script defer src="js/presenter.js"></script><script defer src="js/offer-r5.js"></script><script defer src="js/offer-interior.js"></script><script defer src="js/offer-maqsad.js"></script><script defer src="js/offer-plot.js"></script><script defer src="js/team1.js"></script><script defer src="js/team2.js"></script><script defer src="js/team3.js"></script><script defer src="js/team4.js"></script><script defer src="js/owner.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -217,8 +349,8 @@ const emblem=new THREE.Mesh(
 );
 emblem.geometry.center();
 const emblemWrap=new THREE.Group();emblemWrap.add(emblem);
-emblemWrap.position.set(mobile?3.2:-4.8,mobile?6.2:1.2,mobile?-4:0);
-emblemWrap.scale.setScalar(mobile?.72:1);
+emblemWrap.position.set(mobile?3.2:-1.2,mobile?6.2:5.2,mobile?-4:-3);
+emblemWrap.scale.setScalar(mobile?.72:.8);
 scene.add(emblemWrap);
 
 /* skyline */
@@ -290,20 +422,23 @@ function frame(){
   const t=reduce?0:clock.getElapsedTime();
   emblem.rotation.y=Math.sin(t*.6)*.55+mx*.3;
   emblem.rotation.x=my*.15;
-  emblemWrap.position.y=(mobile?6.2:1.2)+Math.sin(t*1.2)*.25-scrollP*10;
+  emblemWrap.position.y=(mobile?6.2:5.2)+Math.sin(t*1.2)*.25-scrollP*10;
   city.position.z=-8+scrollP*13;
   city.position.y=-2-scrollP*4;
   cam.position.x=mx*1.6;cam.position.y=3+(-my)*.8+scrollP*2;
   cam.lookAt(0,1+scrollP*3,0);
   rim.position.x=-8+Math.sin(t*.5)*6;
   dust.rotation.y=t*.02;dust.position.y=Math.sin(t*.3)*.5;
-  renderer.render(scene,cam);
+  cv.style.opacity=Math.max(.35,1-scrollP*2.4);renderer.render(scene,cam);
   tg.rotation.y=t*.35+.4;
   tr.render(ts,tcam);
   requestAnimationFrame(frame);
 }
 frame();
 
+/* ---------- images ---------- */
+function setImgs(){document.querySelectorAll('[data-i]').forEach(e=>{const v=(window.IMG||{})[e.dataset.i];if(v)e.src=v})}
+setImgs();addEventListener('load',setImgs);
 /* ---------- UI: reveal, tilt, counters ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');if(e.target.querySelector('[data-n]'))count(e.target.querySelector('[data-n]'));io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
@@ -312,7 +447,7 @@ function count(el){
   const n=parseFloat(el.dataset.n),s=el.dataset.s||'',dur=1400,t0=performance.now();
   (function s_(t){const p=Math.min((t-t0)/dur,1),v=n*(1-Math.pow(1-p,3));el.textContent=v.toFixed(1).replace('.0','')+s;if(p<1)requestAnimationFrame(s_)})(t0);
 }
-document.querySelectorAll('.tilt').forEach(c=>{
+document.querySelectorAll('.tilt,.tilt3').forEach(c=>{
   c.addEventListener('pointermove',e=>{
     if(e.pointerType==='touch')return;
     const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
